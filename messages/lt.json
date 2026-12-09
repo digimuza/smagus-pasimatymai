@@ -387,7 +387,44 @@
 			"Jei mūsų meilė būtų daina, kokia ji būtų?"
 		],
 		"swipeLeft": "← praleisti",
-		"swipeRight": "atsakyti →"
+		"swipeRight": "atsakyti →",
+		"valueProps": {
+			"title": "Kodėl Santykių Klausimai?",
+			"prop1": {
+				"icon": "💬",
+				"title": "Tikri pokalbiai",
+				"description": "Klausimai, sukurti peržengti smulkmenas ir uždegti tuos pokalbius, kuriuos norėsite prisiminti."
+			},
+			"prop2": {
+				"icon": "🫂",
+				"title": "Kiekvienam bendram momentui",
+				"description": "Keturi režimai — poroms, šeimai, draugams ir vaikams — kad visuomet rastumėte sau tinkamą."
+			},
+			"prop3": {
+				"icon": "✨",
+				"title": "Pradėkite per sekundę",
+				"description": "Jokio diegimo, jokios sąrankos, jokios registracijos. Atidarykite nuorodą ir žaiskite."
+			}
+		},
+		"socialProof": {
+			"stat1": {
+				"count": "500+",
+				"label": "klausimų rinkinyje"
+			},
+			"stat2": {
+				"count": "4",
+				"label": "žaidimo režimai"
+			},
+			"stat3": {
+				"count": "Nemokamai",
+				"label": "pradėti"
+			},
+			"testimonial": {
+				"quote": "Žaidžiame kiekvieną penktadienio vakarą — tai tapo mūsų mėgstamiausia tradicija.",
+				"author": "Laura & Tomas",
+				"context": "Vilnius"
+			}
+		}
 	},
 	"legal": {
 		"privacy": "Privatumo politika",

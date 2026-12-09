@@ -387,7 +387,44 @@
 			"If our love were a song, what would it be?"
 		],
 		"swipeLeft": "← skip",
-		"swipeRight": "answer →"
+		"swipeRight": "answer →",
+		"valueProps": {
+			"title": "Why Relationship Questions?",
+			"prop1": {
+				"icon": "💬",
+				"title": "Real conversations",
+				"description": "Questions crafted to go beyond small talk and spark the kind of exchanges you will remember."
+			},
+			"prop2": {
+				"icon": "🫂",
+				"title": "For every kind of together",
+				"description": "Four play modes — couples, family, friends, and kids — so there is always something that fits."
+			},
+			"prop3": {
+				"icon": "✨",
+				"title": "Start in seconds",
+				"description": "No download, no setup, no account needed. Open the link and play."
+			}
+		},
+		"socialProof": {
+			"stat1": {
+				"count": "500+",
+				"label": "questions in the deck"
+			},
+			"stat2": {
+				"count": "4",
+				"label": "play modes"
+			},
+			"stat3": {
+				"count": "Free",
+				"label": "to get started"
+			},
+			"testimonial": {
+				"quote": "We play every Friday evening — it has become our favourite ritual.",
+				"author": "Laura & Tomas",
+				"context": "Vilnius"
+			}
+		}
 	},
 	"legal": {
 		"privacy": "Privacy Policy",

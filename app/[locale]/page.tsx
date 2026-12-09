@@ -9,6 +9,8 @@ import { HowItWorks } from "@/components/landing/HowItWorks";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { LandingNav } from "@/components/landing/LandingNav";
 import { ModeShowcase } from "@/components/landing/ModeShowcase";
+import { SocialProof } from "@/components/landing/SocialProof";
+import { ValueProps } from "@/components/landing/ValueProps";
 import { locales } from "@/i18n/config";
 
 const BASE_URL = (
@@ -89,7 +91,9 @@ export default async function LandingPage({
 
 			<main className="relative z-10 flex-1">
 				<HeroSection />
+				<ValueProps />
 				<ModeShowcase />
+				<SocialProof />
 				<HowItWorks />
 				<FAQ />
 				<BottomCTA />
