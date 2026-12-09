@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -50,6 +51,14 @@ export default async function LocaleLayout({
 
 	return (
 		<html lang={locale}>
+			{process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
+				<Script
+					data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN}
+					defer
+					src="https://plausible.io/js/script.js"
+					strategy="afterInteractive"
+				/>
+			)}
 			<body className={inter.className}>
 				<NextIntlClientProvider messages={messages}>
 					{children}

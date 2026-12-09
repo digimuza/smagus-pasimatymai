@@ -1,13 +1,15 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DailyQuestion } from "@/components/DailyQuestion";
 import { Paywall } from "@/components/payments/Paywall";
 import { PageLayout } from "@/components/ui";
 import { useAuth } from "@/context/AuthContext";
 import { useQuestions } from "@/context/QuestionContext";
 import { useRouter } from "@/i18n/navigation";
+import { trackPlausibleEvent } from "@/lib/plausible";
 import { canAccessAudience } from "@/lib/subscription";
 import { AUDIENCE_DEFAULTS } from "@/types/audience";
 
@@ -17,6 +19,14 @@ export function AudienceSelector() {
 	const { setAudience } = useQuestions();
 	const { subscription } = useAuth();
 	const [showPaywall, setShowPaywall] = useState(false);
+	const searchParams = useSearchParams();
+
+	// Fire Premium Conversion once when Stripe redirects back with payment=success
+	useEffect(() => {
+		if (searchParams.get("payment") === "success") {
+			trackPlausibleEvent("Premium Conversion");
+		}
+	}, [searchParams]);
 
 	const handleSelect = (slug: string) => {
 		if (!canAccessAudience(slug, subscription)) {

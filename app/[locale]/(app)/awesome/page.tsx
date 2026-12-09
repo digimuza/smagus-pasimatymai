@@ -12,6 +12,7 @@ import {
 	staggerContainer,
 	staggerItem,
 } from "@/lib/animations";
+import { trackPlausibleEvent } from "@/lib/plausible";
 import { shareQuestion } from "@/lib/share";
 import type { Question } from "@/types";
 
@@ -194,10 +195,14 @@ export default function AwesomePage() {
 						<button
 							aria-label={t("share")}
 							className="rounded-full bg-background-lighter p-2.5 text-text-muted transition-colors hover:text-primary"
-							onClick={() =>
-								currentQuestion &&
-								shareQuestion(currentQuestion.question, audience || undefined)
-							}
+							onClick={() => {
+								if (!currentQuestion) return;
+								trackPlausibleEvent("Share Event", { type: "question" });
+								void shareQuestion(
+									currentQuestion.question,
+									audience || undefined,
+								);
+							}}
 							type="button"
 						>
 							<svg
@@ -297,9 +302,10 @@ export default function AwesomePage() {
 								<div className="flex flex-shrink-0 gap-1">
 									<button
 										className="p-1.5 text-text-dimmed transition-colors hover:text-primary"
-										onClick={() =>
-											shareQuestion(q.question, audience || undefined)
-										}
+										onClick={() => {
+											trackPlausibleEvent("Share Event", { type: "question" });
+											void shareQuestion(q.question, audience || undefined);
+										}}
 										type="button"
 									>
 										<svg

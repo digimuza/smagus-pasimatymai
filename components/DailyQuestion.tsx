@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { trackPlausibleEvent } from "@/lib/plausible";
 import { shareQuestion } from "@/lib/share";
 
 interface DailyQuestionData {
@@ -27,7 +28,8 @@ export function DailyQuestion({ audience }: { audience: string }) {
 	if (!data) return null;
 
 	const handleShare = () => {
-		shareQuestion(data.question, audience);
+		trackPlausibleEvent("Share Event", { type: "daily" });
+		void shareQuestion(data.question, audience);
 	};
 
 	return (
