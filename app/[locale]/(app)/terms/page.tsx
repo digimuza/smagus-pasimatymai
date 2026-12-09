@@ -1,45 +1,48 @@
-"use client";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { TermsContent } from "./TermsContent";
 
-import { useTranslations } from "next-intl";
-import { Header, PageContent, PageLayout } from "@/components/ui";
+const BASE_URL = (
+	process.env.NEXT_PUBLIC_URL || "http://localhost:7743"
+).replace(/\/$/, "");
 
-const SECTION_KEYS = [
-	"service",
-	"accounts",
-	"subscriptions",
-	"freeTrialAndCancellation",
-	"userContent",
-	"acceptableUse",
-	"intellectualProperty",
-	"liability",
-	"termination",
-	"changes",
-	"governingLaw",
-	"contact",
-] as const;
+export async function generateMetadata({
+	params,
+}: {
+	params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+	const { locale } = await params;
+	const t = await getTranslations({ locale, namespace: "terms" });
+	const metaT = await getTranslations({ locale, namespace: "metadata" });
+	const pageUrl =
+		locale === "lt" ? `${BASE_URL}/terms` : `${BASE_URL}/${locale}/terms`;
+
+	return {
+		alternates: {
+			canonical: pageUrl,
+			languages: {
+				en: `${BASE_URL}/en/terms`,
+				lt: `${BASE_URL}/terms`,
+			},
+		},
+		description: t("intro"),
+		openGraph: {
+			description: t("intro"),
+			images: [{ height: 630, url: `${BASE_URL}/api/og`, width: 1200 }],
+			title: `${t("title")} — ${metaT("title")}`,
+			type: "website",
+			url: pageUrl,
+		},
+		title: `${t("title")} — ${metaT("title")}`,
+		twitter: {
+			card: "summary_large_image",
+			description: t("intro"),
+			images: [`${BASE_URL}/api/og`],
+			title: `${t("title")} — ${metaT("title")}`,
+		},
+	};
+}
 
 export default function TermsPage() {
-	const t = useTranslations("terms");
-
-	return (
-		<PageLayout>
-			<Header showBack title={t("title")} />
-			<PageContent>
-				<div className="mx-auto max-w-2xl space-y-6 pb-12">
-					<p className="text-sm text-text-dimmed">{t("lastUpdated")}</p>
-					<p className="text-text-secondary leading-relaxed">{t("intro")}</p>
-					{SECTION_KEYS.map((key) => (
-						<section className="space-y-2" key={key}>
-							<h2 className="font-semibold text-lg text-text-primary">
-								{t(`sections.${key}.title`)}
-							</h2>
-							<div className="whitespace-pre-line text-sm text-text-secondary leading-relaxed">
-								{t(`sections.${key}.content`)}
-							</div>
-						</section>
-					))}
-				</div>
-			</PageContent>
-		</PageLayout>
-	);
+	return <TermsContent />;
 }
