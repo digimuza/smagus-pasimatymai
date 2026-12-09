@@ -26,10 +26,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: "metadata" });
+	const pageUrl = locale === "lt" ? BASE_URL : `${BASE_URL}/${locale}`;
+	const ogImageUrl = `${BASE_URL}/api/og`;
 
 	return {
 		alternates: {
-			canonical: locale === "lt" ? BASE_URL : `${BASE_URL}/${locale}`,
+			canonical: pageUrl,
 			languages: {
 				en: `${BASE_URL}/en`,
 				lt: BASE_URL,
@@ -38,32 +40,67 @@ export async function generateMetadata({
 		description: t("description"),
 		openGraph: {
 			description: t("description"),
+			images: [{ height: 630, url: ogImageUrl, width: 1200 }],
 			locale: locale === "lt" ? "lt_LT" : "en_US",
 			title: t("title"),
 			type: "website",
-			url: locale === "lt" ? BASE_URL : `${BASE_URL}/${locale}`,
+			url: pageUrl,
 		},
 		title: t("title"),
+		twitter: {
+			card: "summary_large_image",
+			description: t("description"),
+			images: [ogImageUrl],
+			title: t("title"),
+		},
 	};
 }
 
 async function JsonLd({ locale }: { locale: string }) {
-	const t = await getTranslations({ locale, namespace: "metadata" });
+	const metaT = await getTranslations({ locale, namespace: "metadata" });
+	const landingT = await getTranslations({ locale, namespace: "landing" });
+	const pageUrl = locale === "lt" ? BASE_URL : `${BASE_URL}/${locale}`;
+	const faqItems = landingT.raw("faq.items") as Array<{
+		answer: string;
+		question: string;
+	}>;
 
 	const jsonLd = {
 		"@context": "https://schema.org",
-		"@type": "WebApplication",
-		applicationCategory: "GameApplication",
-		description: t("description"),
-		inLanguage: locale === "lt" ? "lt" : "en",
-		name: t("title"),
-		offers: {
-			"@type": "Offer",
-			price: "0",
-			priceCurrency: "EUR",
-		},
-		operatingSystem: "Any",
-		url: locale === "lt" ? BASE_URL : `${BASE_URL}/${locale}`,
+		"@graph": [
+			{
+				"@type": "WebSite",
+				description: metaT("description"),
+				inLanguage: locale === "lt" ? "lt" : "en",
+				name: metaT("title"),
+				url: pageUrl,
+			},
+			{
+				"@type": "WebApplication",
+				applicationCategory: "GameApplication",
+				description: metaT("description"),
+				inLanguage: locale === "lt" ? "lt" : "en",
+				name: metaT("title"),
+				offers: {
+					"@type": "Offer",
+					price: "0",
+					priceCurrency: "EUR",
+				},
+				operatingSystem: "Any",
+				url: pageUrl,
+			},
+			{
+				"@type": "FAQPage",
+				mainEntity: faqItems.map((item) => ({
+					"@type": "Question",
+					acceptedAnswer: {
+						"@type": "Answer",
+						text: item.answer,
+					},
+					name: item.question,
+				})),
+			},
+		],
 	};
 
 	return (

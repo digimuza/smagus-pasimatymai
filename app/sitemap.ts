@@ -16,19 +16,15 @@ const routes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const ltRoutes = routes.map((route) => ({
+	return routes.map((route) => ({
+		alternateRefs: [
+			{ href: `${BASE_URL}${route}`, hreflang: "lt" },
+			{ href: `${BASE_URL}/en${route}`, hreflang: "en" },
+			{ href: `${BASE_URL}${route}`, hreflang: "x-default" },
+		],
 		changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
 		lastModified: new Date(),
 		priority: route === "" ? 1.0 : 0.7,
 		url: `${BASE_URL}${route}`,
 	}));
-
-	const enRoutes = routes.map((route) => ({
-		changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
-		lastModified: new Date(),
-		priority: route === "" ? 0.9 : 0.6,
-		url: `${BASE_URL}/en${route}`,
-	}));
-
-	return [...ltRoutes, ...enRoutes];
 }
