@@ -13,6 +13,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useQuestions } from "@/context/QuestionContext";
 import { useHaptic } from "@/hooks/useHaptic";
 import { useRouter } from "@/i18n/navigation";
+import { trackPlausibleEvent } from "@/lib/plausible";
 import { AUDIENCE_DEFAULTS } from "@/types/audience";
 
 export default function GamePage() {
@@ -62,6 +63,7 @@ export default function GamePage() {
 			if (isContentLimited) {
 				setShowPaywall(true);
 			} else {
+				trackPlausibleEvent("Session Complete", { audience });
 				router.push("/awesome");
 			}
 		}

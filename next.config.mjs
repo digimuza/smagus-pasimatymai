@@ -47,11 +47,11 @@ const nextConfig = {
 						key: "Content-Security-Policy",
 						value: [
 							"default-src 'self'",
-							"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com",
+							"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://plausible.io",
 							"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
 							"font-src 'self' https://fonts.gstatic.com",
 							"img-src 'self' data: blob: https://*.googleusercontent.com",
-							"connect-src 'self' https://api.stripe.com https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com",
+							"connect-src 'self' https://api.stripe.com https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com https://plausible.io",
 							"frame-src https://js.stripe.com https://hooks.stripe.com",
 							"object-src 'none'",
 							"base-uri 'self'",
